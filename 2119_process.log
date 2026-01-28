@@ -1,0 +1,308 @@
+[2026-01-28 05:57:58] [START] 开始处理项目 PhelanShao/xtb-mcp-server
+[2026-01-28 05:58:10] [INFO] 项目语言识别: python
+[2026-01-28 05:58:27] [INFO] 创建pyproject.toml，包名: iflow-mcp_phelanshao_xtb-mcp-server
+[2026-01-28 05:59:03] [INFO] 安装hatchling成功
+/app/auto-mcp-upload/.venv/bin/python: No module named build
+* Creating isolated environment: venv+pip...
+ERROR Source /app/auto-mcp-upload does not appear to be a Python project: no pyproject.toml or setup.py
+Building source distribution...
+  × Failed to build `/app/auto-mcp-upload`
+  ╰─▶ /app/auto-mcp-upload does not appear to be a Python project, as neither
+      `pyproject.toml` nor `setup.py` are present in the directory
+Building source distribution...
+Building wheel from source distribution...
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+  File "/root/.cache/uv/builds-v0/.tmpHUNAX0/lib/python3.11/site-packages/hatchling/build.py", line 58, in build_wheel
+    return os.path.basename(next(builder.build(directory=wheel_directory, versions=["standard"])))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/builds-v0/.tmpHUNAX0/lib/python3.11/site-packages/hatchling/builders/plugin/interface.py", line 157, in build
+    artifact = version_api[version](directory, **build_data)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/builds-v0/.tmpHUNAX0/lib/python3.11/site-packages/hatchling/builders/wheel.py", line 503, in build_standard
+    for included_file in self.recurse_included_files():
+  File "/root/.cache/uv/builds-v0/.tmpHUNAX0/lib/python3.11/site-packages/hatchling/builders/plugin/interface.py", line 178, in recurse_included_files
+    yield from self.recurse_selected_project_files()
+  File "/root/.cache/uv/builds-v0/.tmpHUNAX0/lib/python3.11/site-packages/hatchling/builders/plugin/interface.py", line 182, in recurse_selected_project_files
+    if self.config.only_include:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/functools.py", line 1001, in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/builds-v0/.tmpHUNAX0/lib/python3.11/site-packages/hatchling/builders/config.py", line 715, in only_include
+    only_include = only_include_config.get("only-include", self.default_only_include()) or self.packages
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/builds-v0/.tmpHUNAX0/lib/python3.11/site-packages/hatchling/builders/wheel.py", line 268, in default_only_include
+    return self.default_file_selection_options.only_include
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/functools.py", line 1001, in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/builds-v0/.tmpHUNAX0/lib/python3.11/site-packages/hatchling/builders/wheel.py", line 256, in default_file_selection_options
+    raise ValueError(message)
+ValueError: Unable to determine which files to ship inside the wheel using the following heuristics: https://hatch.pypa.io/latest/plugins/builder/wheel/#default-file-selection
+
+The most likely cause of this is that there is no directory that matches the name of your project (iflow_mcp_phelanshao_xtb_mcp_server).
+
+At least one file selection option must be defined in the `tool.hatch.build.targets.wheel` table, see: https://hatch.pypa.io/latest/config/build/
+
+As an example, if you intend to ship a directory named `foo` that resides within a `src` directory located at the root of your project, you can define the following:
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/foo"]
+  × Failed to build `/app/auto-mcp-upload/data/2119`
+  ├─▶ The build backend returned an error
+  ╰─▶ Call to `hatchling.build.build_wheel` failed (exit status: 1)
+      hint: This usually indicates a problem with the package or the build
+      environment.
+[2026-01-28 05:59:26] [INFO] 更新pyproject.toml配置
+Building source distribution...
+Building wheel from source distribution...
+Successfully built dist/iflow_mcp_phelanshao_xtb_mcp_server-0.1.0.tar.gz
+Successfully built dist/iflow_mcp_phelanshao_xtb_mcp_server-0.1.0-py3-none-any.whl
+
+[notice] A new release of pip is available: 24.0 -> 25.3
+[notice] To update, run: python -m pip install --upgrade pip
+2026-01-28 06:00:41 - INFO - 🚀 启动FastMCP服务器: /app/auto-mcp-upload/.venv/bin/python main.py (工作目录: /app/auto-mcp-upload/data/2119)
+2026-01-28 06:00:42 - INFO - ✅ FastMCP服务器启动成功
+2026-01-28 06:00:42 - INFO - 📤 发送FastMCP请求: initialize
+2026-01-28 06:00:42 - INFO - 📥 收到FastMCP响应: 1
+2026-01-28 06:00:42 - INFO - ✅ FastMCP初始化成功
+2026-01-28 06:00:42 - INFO - 📤 发送FastMCP请求: tools/list
+2026-01-28 06:00:42 - INFO - 📥 收到FastMCP响应: 2
+2026-01-28 06:00:42 - INFO - 🛠️  成功获取到 10 个FastMCP工具:
+2026-01-28 06:00:42 - INFO -    1. generate_xtb_input
+2026-01-28 06:00:42 - INFO -       描述: 
+    Generates a complete XTB calculation input package.
+
+    Args:
+        molecule_data (dict): Information about the molecule.
+            - format (str): e.g., "xyz", "coord".
+            - content (str): The actual molecular structure data.
+            - charge (int): Molecular charge.
+            - multiplicity (int): Spin multiplicity.
+        calculation_type (str): Type of calculation, e.g., "singlepoint", "optimization", "frequency".
+        method (str): XTB method to use, e.g., "gfn2", "gfn1", "gfn0", "gfnff".
+        settings (dict): Additional calculation settings.
+            - solvent (str, optional): Solvent name (e.g., "h2o", "toluene"). Defaults to "none" (gas phase).
+            - temperature (float, optional): Temperature in Kelvin. Defaults to 298.15.
+            - opt_level (str, optional, for optimization): Optimization level. Defaults to "normal".
+            - max_opt_cycles (int, optional, for optimization): Max optimization cycles. Defaults to 200.
+            # Add other relevant settings as they are implemented
+
+    Returns:
+        dict: A dictionary containing filenames as keys and their content as values,
+              e.g., {"structure.xyz": "...", ".xcontrolrc": "..."}.
+              Returns {"error": "message"} if an error occurs.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['molecule_data', 'calculation_type', 'method', 'settings']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    2. generate_xcontrol
+2026-01-28 06:00:42 - INFO -       描述: 
+    Generates the content for an .xcontrolrc file based on provided parameters.
+
+    Args:
+        charge (int): Molecular charge.
+        spin_multiplicity (int): Spin multiplicity of the molecule.
+        calculation_settings (dict): Dictionary containing detailed settings for the calculation.
+            - calculation_type (str): e.g., "singlepoint", "optimization", "frequency".
+            - method (str): e.g., "gfn2", "gfn1".
+            - solvent (str, optional): Name of the solvent.
+            - temperature (float, optional): Temperature in Kelvin.
+            - optimization_settings (dict, optional): Settings for optimization.
+                - level (str): Optimization level.
+                - maxcycle (int): Maximum optimization cycles.
+            - hessian_settings (dict, optional): Settings for Hessian calculation.
+                - temperature (float): Temperature for thermochemical analysis.
+            - output_settings (dict, optional): Settings for output.
+                - json (bool): Whether to output JSON.
+
+    Returns:
+        dict: A dictionary with "xcontrol_content" (str) and "warnings" (list),
+              or {"error": "message"} if an error occurs.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['charge', 'spin_multiplicity', 'calculation_settings']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    3. validate_xtb_input
+2026-01-28 06:00:42 - INFO -       描述: 
+    Validates XTB input files, primarily .xcontrolrc content and charge/spin consistency.
+
+    Args:
+        input_files (dict): A dictionary containing the content of input files.
+            - "xcontrol_content" (str): Content of the .xcontrolrc file.
+            - "structure_file_content" (str, optional): Content of the molecular structure file.
+            - "expected_charge" (int, optional): The expected molecular charge for validation.
+            - "expected_multiplicity" (int, optional): The expected spin multiplicity for validation.
+
+    Returns:
+        dict: A dictionary with validation results:
+              {"is_valid": bool, "errors": list[str], "warnings": list[str]}
+    
+2026-01-28 06:00:42 - INFO -       参数: ['input_files']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    4. convert_structure_format
+2026-01-28 06:00:42 - INFO -       描述: 
+    Converts molecular structure data between different formats.
+    Currently supports XYZ to COORD and COORD to XYZ.
+
+    Args:
+        input_format (str): The format of the input structure_data (e.g., "xyz", "coord").
+        output_format (str): The desired output format (e.g., "xyz", "coord").
+        structure_data (str): The string content of the molecular structure.
+
+    Returns:
+        dict: A dictionary containing "converted_content" (str) and
+              "output_filename_suggestion" (str) upon success,
+              or {"error": "message"} if conversion fails or is not supported.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['input_format', 'output_format', 'structure_data']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    5. explain_xtb_parameters
+2026-01-28 06:00:42 - INFO -       描述: 
+    Explains the meaning and usage of XTB parameters.
+
+    Args:
+        parameter_type (str): The type or category of the parameter.
+                              Examples: "globpar", "method", "gfn2", "scc", "opt".
+        specific_parameter (str, optional): The specific parameter name to explain.
+                                           Examples: "$chrg", "temp" (within a block like $scc).
+
+    Returns:
+        dict: A dictionary containing the "explanation" (str) or an "error" (str) if not found.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['parameter_type', 'specific_parameter']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    6. generate_enhanced_sampling
+2026-01-28 06:00:42 - INFO -       描述: 
+    Generates input files for an enhanced sampling calculation (e.g., Metadynamics, Pathfinder).
+
+    Args:
+        molecule_data (dict): Molecular structure information.
+            - format (str): e.g., "xyz".
+            - content (str): Structure data.
+        method_settings (dict): Basic calculation method settings.
+            - gfn_version (str): e.g., "2", "1", "0".
+            - charge (int): Molecular charge.
+            - multiplicity (int): Spin multiplicity.
+            - solvent (str, optional): Solvent name.
+            - temperature (float, optional): General temperature in Kelvin.
+        sampling_method_type (str): Type of enhanced sampling (e.g., "metadynamics", "pathfinder").
+        sampling_params (dict): Parameters specific to the chosen sampling method.
+            For "metadynamics":
+                - collective_variables_definition (str): String defining CVs for .xcontrolrc.
+                - md_temperature (float, optional): MD temperature.
+                - simulation_time_ps (float, optional): Simulation time in ps.
+                - time_step_fs (float, optional): MD time step in fs.
+                - dump_frequency_fs (float, optional): Trajectory dump frequency in fs.
+                - thermostat_type (str, optional): e.g., "bussi".
+                - (other metadynamics specific params like kpush_value, alpha_factor, etc.)
+            For "pathfinder":
+                - path_nrun (int, optional): Number of pathfinder runs.
+                - path_nopt (int, optional): Number of path optimization points.
+                - path_kpush (float, optional): Pushing force constant.
+                - path_kpull (float, optional): Pulling force constant.
+                - product_coord_file (str): Filename for product coordinates (e.g., "product.xyz").
+                - product_coord_content (str, optional): Content for the product coordinate file.
+                - opt_level (str, optional): Optimization level for path points.
+                - max_opt_cycles (int, optional): Max optimization cycles for path points.
+
+    Returns:
+        dict: A dictionary containing filenames and their content, or an error message.
+              May also include a "warnings" key with a list of warnings.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['molecule_data', 'method_settings', 'sampling_method_type', 'sampling_params']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    7. generate_wavefunction_analysis
+2026-01-28 06:00:42 - INFO -       描述: 
+    Generates input files for XTB wavefunction and electronic structure analysis.
+
+    Args:
+        molecule_data (dict): Molecular structure information (format, content).
+        method_settings (dict): Basic calculation settings (gfn_version, charge, multiplicity, solvent, temperature).
+        analysis_params (dict): Parameters for the wavefunction analysis.
+            - "analysis_types" (list[str]): Types of analysis to perform
+              (e.g., "molecular_orbitals", "electron_density", "bond_orders", "esp_charges").
+            - "output_formats" (dict, optional): Specifies output formats, e.g., {"cube_files": True}.
+            - "visualization_settings" (dict, optional): Settings for visualization, e.g.,
+              {"grid_spacing": 0.1, "density_threshold": 1e-4}.
+            - "specific_orbitals_to_plot" (list[int] or str, optional): For MO plotting,
+              e.g., [10, 11] or "HOMO,LUMO" (HOMO/LUMO support is basic).
+
+    Returns:
+        dict: A dictionary containing filenames and their content, or an error message.
+              May include a "warnings" key with a list of warnings.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['molecule_data', 'method_settings', 'analysis_params']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    8. generate_oniom_input
+2026-01-28 06:00:42 - INFO -       描述: 
+    Generates input files for an XTB ONIOM calculation.
+
+    Args:
+        molecule_data (dict): Molecular structure information.
+        method_settings (dict): Basic calculation settings for the high-level region and overall system.
+            - gfn_version_high_level (str): GFN version for the QM region.
+            - total_charge (int): Total charge of the system.
+            - total_spin_multiplicity (int): Total spin multiplicity.
+            - solvent (str, optional): Solvent name.
+            - temperature (float, optional): Temperature in Kelvin.
+        oniom_params (dict): Parameters specific to the ONIOM calculation.
+            - qmatoms_definition (str): Definition of QM atoms (e.g., "qmatoms=1,2,3" or "qmfile=qm_atoms.list").
+            - method_low_level (str): Method for the low-level region (e.g., "gfnff").
+            - link_atoms_definition (str, optional): Definitions for link atoms.
+            - oniom_settings (str, optional): Additional settings for the $oniom block.
+            - opt_level (str, optional): Optimization level.
+            - max_opt_cycles (int, optional): Maximum optimization cycles.
+            - qm_atoms_list_content (str, optional): Content for the QM atoms list file if qmfile is used.
+
+    Returns:
+        dict: A dictionary containing filenames and their content, or an error message.
+              May also include a "warnings" key.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['molecule_data', 'method_settings', 'oniom_params']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    9. generate_spectroscopy_input
+2026-01-28 06:00:42 - INFO -       描述: 
+    Generates input files for XTB spectroscopy calculations.
+    Currently, primary support is for IR spectroscopy (via Hessian calculation).
+
+    Args:
+        molecule_data (dict): Molecular structure information.
+        method_settings (dict): Basic calculation settings (gfn_version, charge, multiplicity, solvent, temperature).
+        spectroscopy_params (dict): Parameters for the spectroscopy calculation.
+            - "spectroscopy_types" (list[str]): List of spectroscopy types, e.g., ["ir"].
+            - "ir_settings" (dict, optional): Settings specific to IR calculations.
+                - "temperature" (float, optional): Temperature for Hessian and SCC.
+                - "anharmonicity_flag" (bool, optional): Flag for simple quasi-harmonic correction.
+            # uv_vis_settings, stm_settings, etc., to be added for other types.
+
+    Returns:
+        dict: A dictionary containing filenames and their content, or an error message.
+              May also include a "warnings" key.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['molecule_data', 'method_settings', 'spectroscopy_params']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO -    10. analyze_trajectory
+2026-01-28 06:00:42 - INFO -       描述: 
+    Analyzes MD trajectory and enhanced sampling results. (Placeholder)
+    Actual implementation will require dedicated analysis libraries.
+
+    Args:
+        trajectory_file_content (str): Content of the trajectory file.
+        input_format (str): Format of the trajectory file (e.g., "xtb_trj", "dcd").
+        analysis_types (list[str]): List of analysis types to perform
+                                   (e.g., "free_energy_surface", "rmsd").
+        output_options (dict, optional): Options for output generation (e.g., {"plots": True}).
+
+    Returns:
+        dict: Contains analysis results or status. Currently returns a 'not_implemented_yet' status.
+    
+2026-01-28 06:00:42 - INFO -       参数: ['trajectory_file_content', 'input_format', 'analysis_types', 'output_options']
+2026-01-28 06:00:42 - INFO - 
+2026-01-28 06:00:42 - INFO - 🎉 所有FastMCP测试通过！
+2026-01-28 06:00:42 - INFO - 🧹 FastMCP服务器进程已清理
+
+🔄 开始FastMCP测试...
+
+✅ FastMCP测试成功！服务器可以正常工作
+[2026-01-28 06:00:50] [SUCCESS] 本地测试成功，获取到10个工具

@@ -438,9 +438,13 @@ def analyze_trajectory(trajectory_file_content: str, input_format: str, analysis
         output_options=output_options
     )
 
+def main():
+    """Main entry point for the MCP server"""
+    mcp.run()
+
 if __name__ == "__main__":
     # Run MCP server
     # Defaults to STDIO transport
     # Other transports can be specified, e.g.:
     # mcp.run(transport="streamable-http", host="127.0.0.1", port=9000)
-    mcp.run()
+    main()
